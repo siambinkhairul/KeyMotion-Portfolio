@@ -1,0 +1,186 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pomodoro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⏳</div>
+        <div>
+          <div class="title">Pomodoro</div>
+          <div class="subtitle" id="subtitle">Ready</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="quickStart" class="btn btn-primary" type="button">
+          Start
+        </button>
+        <button id="pauseResume" class="btn btn-ghost" type="button" disabled>
+          Pause
+        </button>
+        <button id="reset" class="btn btn-ghost" type="button" aria-label="Reset">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card timer-card">
+        <div class="timer-top">
+          <div class="pill" id="phasePill">Work</div>
+          <div class="meta">
+            <div class="meta-item">
+              <div class="meta-k">Session</div>
+              <div class="meta-v" id="sessionCount">0</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-k">Completed</div>
+              <div class="meta-v" id="completedCount">0</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-k">Streak</div>
+              <div class="meta-v" id="streakCount">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dial-wrap">
+          <div class="dial" role="img" aria-label="Pomodoro progress ring">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#5b8cff"/>
+                  <stop offset="1" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+              <circle class="bg" cx="50" cy="50" r="42"></circle>
+              <circle class="fg" cx="50" cy="50" r="42"></circle>
+            </svg>
+            <div class="dial-center">
+              <div class="time" id="timeDisplay" aria-live="polite" aria-atomic="true">25:00</div>
+              <div class="hint" id="timeHint">Focus. No distractions.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="phase-buttons" role="group" aria-label="Phase navigation">
+            <button id="skipBtn" class="btn btn-ghost" type="button" title="Skip to next phase">
+              Skip
+            </button>
+            <button id="cycleBtn" class="btn btn-ghost" type="button" title="Cycle phase (work → short → long)">
+              Cycle
+            </button>
+          </div>
+
+          <div class="progress-row" aria-label="Progress">
+            <div class="progress-label">
+              <span id="progressLabel">25:00 left</span>
+              <span class="muted" id="phaseDetail">Work session</span>
+            </div>
+            <div class="bar" aria-hidden="true">
+              <div class="bar-fill" id="barFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card settings-card">
+        <div class="settings-head">
+          <div>
+            <div class="card-title">Settings</div>
+            <div class="muted small">Changes apply next start (or instantly if paused).</div>
+          </div>
+          <div class="settings-actions">
+            <button id="soundToggle" class="btn btn-ghost" type="button" aria-pressed="true">Sound: On</button>
+            <button id="themeToggle" class="btn btn-ghost" type="button">Theme</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span class="field-label">Work (min)</span>
+            <input id="workMinutes" type="number" min="1" max="180" value="25" step="1" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Short break (min)</span>
+            <input id="shortMinutes" type="number" min="1" max="60" value="5" step="1" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Long break (min)</span>
+            <input id="longMinutes" type="number" min="1" max="90" value="15" step="1" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Long break every (work sessions)</span>
+            <input id="longEvery" type="number" min="2" max="20" value="4" step="1" />
+          </label>
+
+          <label class="field field-check">
+            <input id="autoStartBreak" type="checkbox" checked />
+            <span class="field-label">Auto-start breaks</span>
+          </label>
+
+          <label class="field field-check">
+            <input id="autoStartWork" type="checkbox" checked />
+            <span class="field-label">Auto-start next work</span>
+          </label>
+
+          <label class="field field-check">
+            <input id="gentleResume" type="checkbox" checked />
+            <span class="field-label">Gentle resume</span>
+          </label>
+
+          <label class="field field-check">
+            <input id="vibrateOnDone" type="checkbox" />
+            <span class="field-label">Vibrate on done</span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="list-head">
+          <div class="card-title small">Quick actions</div>
+          <div class="muted small">Keep your flow.</div>
+        </div>
+
+        <div class="quick-grid">
+          <button id="1xWork" class="btn btn-primary" type="button">25/5/15</button>
+          <button id="50x10" class="btn btn-ghost" type="button">50/10/30</button>
+          <button id="90x20" class="btn btn-ghost" type="button">90/20/45</button>
+          <button id="clearStats" class="btn btn-danger" type="button">Clear stats</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="card-title small">Keyboard shortcuts</div>
+        <ul class="kbd-list">
+          <li><kbd>Space</kbd> Start/Pause</li>
+          <li><kbd>R</kbd> Reset</li>
+          <li><kbd>S</kbd> Skip</li>
+          <li><kbd>C</kbd> Cycle phase</li>
+          <li><kbd>←</kbd>/<kbd>→</kbd> Adjust minutes (paused)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="muted">Tip:</span> Use <kbd>Space</kbd> to start quickly. Focus mode is one click away.
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
